@@ -11,14 +11,15 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -28,17 +29,26 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.RoundedCorner
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,11 +56,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.shinkai.wallpapers.R
 import com.shinkai.wallpapers.data.theme.DarkThemeMode
-import com.shinkai.wallpapers.ui.screens.settings.components.PalettePickerSettingItem
+import com.shinkai.wallpapers.data.theme.HapticStrength
+import com.shinkai.wallpapers.data.theme.MotionSpeed
+import com.shinkai.wallpapers.ui.components.ExpressiveSelectableCard
 import com.shinkai.wallpapers.ui.screens.settings.components.SettingsSubsection
-import com.shinkai.wallpapers.ui.screens.settings.components.SwitchSettingItem
-import com.shinkai.wallpapers.ui.screens.settings.components.ThemeSelectorSettingItem
 import com.shinkai.wallpapers.ui.screens.settings.components.itemShapeFor
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
+import kotlin.math.roundToInt
 
 @Composable
 fun AppearanceScreen(
@@ -61,13 +73,6 @@ fun AppearanceScreen(
     BackHandler(onBack = onBack)
 
     val themePrefs by viewModel.themePrefs.collectAsStateWithLifecycle()
-    val isSystemDark = isSystemInDarkTheme()
-    val isDarkActive =
-        when (themePrefs.darkThemeMode) {
-            DarkThemeMode.FOLLOW_SYSTEM -> isSystemDark
-            DarkThemeMode.LIGHT -> false
-            DarkThemeMode.DARK -> true
-        }
 
     Column(
         modifier =
@@ -117,9 +122,7 @@ fun AppearanceScreen(
                 Column {
                     Text(
                         text = stringResource(R.string.appearance_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
+                        style = ExpTitleTypography.titleLarge.copy(fontSize = 27.sp),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
@@ -135,8 +138,8 @@ fun AppearanceScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().weight(1f),
             shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shadowElevation = 8.dp,
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -149,44 +152,194 @@ fun AppearanceScreen(
                     ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                item {
-                    val isAmoledVisible = isDarkActive
-                    val itemCount = 2 + (if (isAmoledVisible) 1 else 0)
-                    var index = 0
-
+                // --- 1. THEME MODE (Auriya ExpressiveSelectableCard stack) ---
+                item(key = "theme_mode", contentType = "subsection") {
                     SettingsSubsection(
-                        title = stringResource(R.string.appearance_global_theme),
+                        title = stringResource(R.string.settings_theme_mode),
                     ) {
-                        // 1. Theme Mode
-                        ThemeSelectorSettingItem(
-                            selectedMode = themePrefs.darkThemeMode,
-                            onModeSelected = viewModel::setDarkThemeMode,
-                            shape = itemShapeFor(index++, itemCount),
+                        ExpressiveSelectableCard(
+                            selected = themePrefs.darkThemeMode == DarkThemeMode.FOLLOW_SYSTEM,
+                            onClick = { viewModel.setDarkThemeMode(DarkThemeMode.FOLLOW_SYSTEM) },
+                            title = stringResource(R.string.settings_theme_system),
+                            subtitle = stringResource(R.string.appearance_follow_system_desc),
+                            leadingIcon = Icons.Rounded.BrightnessAuto,
+                            shape = itemShapeFor(0, 3),
+                        )
+                        ExpressiveSelectableCard(
+                            selected = themePrefs.darkThemeMode == DarkThemeMode.LIGHT,
+                            onClick = { viewModel.setDarkThemeMode(DarkThemeMode.LIGHT) },
+                            title = stringResource(R.string.settings_theme_light),
+                            subtitle = stringResource(R.string.appearance_light_desc),
+                            leadingIcon = Icons.Rounded.LightMode,
+                            shape = itemShapeFor(1, 3),
+                        )
+                        ExpressiveSelectableCard(
+                            selected = themePrefs.darkThemeMode == DarkThemeMode.DARK,
+                            onClick = { viewModel.setDarkThemeMode(DarkThemeMode.DARK) },
+                            title = stringResource(R.string.settings_theme_dark),
+                            subtitle = stringResource(R.string.appearance_dark_desc),
+                            leadingIcon = Icons.Rounded.DarkMode,
+                            shape = itemShapeFor(2, 3),
+                        )
+                    }
+                }
+
+                // --- 2. MOTION, GLASS & FEEL (Auriya customizations) ---
+                item(key = "expressive_feel", contentType = "subsection") {
+                    SettingsSubsection(title = stringResource(R.string.appearance_expressive_feel)) {
+                        SliderSettingItem(
+                            icon = Icons.Rounded.BlurOn,
+                            title = stringResource(R.string.appearance_blur_title),
+                            subtitle = stringResource(R.string.appearance_blur_desc),
+                            valueLabel =
+                                if (themePrefs.blurRadiusDp == 0) {
+                                    stringResource(R.string.appearance_off)
+                                } else {
+                                    "${themePrefs.blurRadiusDp} dp"
+                                },
+                            value = themePrefs.blurRadiusDp.toFloat(),
+                            valueRange = 0f..28f,
+                            onValueChange = { viewModel.setBlurRadiusDp(it.roundToInt()) },
+                            shape = itemShapeFor(0, 4),
                         )
 
-                        // 2. Color Palette (Dynamic Monet + Presets)
-                        PalettePickerSettingItem(
-                            isDynamic = themePrefs.useDynamicColor,
-                            seedColor = themePrefs.seedColor,
-                            onDynamicClick = { viewModel.setUseDynamicColor(true) },
-                            onSeedChange = viewModel::setSeedColor,
-                            shape = itemShapeFor(index++, itemCount),
+                        val speeds = MotionSpeed.entries
+                        val speedIdx = speeds.indexOf(themePrefs.motionSpeed).coerceAtLeast(0)
+                        SliderSettingItem(
+                            icon = Icons.Rounded.Speed,
+                            title = stringResource(R.string.appearance_motion_title),
+                            subtitle = stringResource(R.string.appearance_motion_desc),
+                            valueLabel =
+                                if (themePrefs.motionSpeed == MotionSpeed.OFF) {
+                                    stringResource(R.string.appearance_off)
+                                } else {
+                                    themePrefs.motionSpeed.label
+                                },
+                            value = speedIdx.toFloat(),
+                            valueRange = 0f..speeds.lastIndex.toFloat(),
+                            steps = speeds.size - 2,
+                            onValueChange = {
+                                speeds.getOrNull(it.roundToInt())?.let(viewModel::setMotionSpeed)
+                            },
+                            shape = itemShapeFor(1, 4),
                         )
 
-                        // 3. Pure Black (AMOLED)
-                        if (isAmoledVisible) {
-                            SwitchSettingItem(
-                                title = stringResource(R.string.settings_amoled),
-                                subtitle = stringResource(R.string.settings_amoled_desc),
-                                checked = themePrefs.isAmoled,
-                                onCheckedChange = viewModel::setAmoled,
-                                icon = Icons.Rounded.DarkMode,
-                                shape = itemShapeFor(index++, itemCount),
-                            )
-                        }
+                        SliderSettingItem(
+                            icon = Icons.Rounded.RoundedCorner,
+                            title = stringResource(R.string.appearance_corners_title),
+                            subtitle = stringResource(R.string.appearance_corners_desc),
+                            valueLabel = "${themePrefs.cardCornerDp} dp",
+                            value = themePrefs.cardCornerDp.toFloat(),
+                            valueRange = 14f..32f,
+                            onValueChange = { viewModel.setCardCornerDp(it.roundToInt()) },
+                            shape = itemShapeFor(2, 4),
+                        )
+
+                        val strengths = HapticStrength.entries
+                        val hapticIdx = strengths.indexOf(themePrefs.hapticStrength).coerceAtLeast(0)
+                        val hapticLabel =
+                            when (themePrefs.hapticStrength) {
+                                HapticStrength.OFF -> stringResource(R.string.appearance_off)
+                                HapticStrength.SOFT -> stringResource(R.string.appearance_haptic_soft)
+                                HapticStrength.CRISP -> stringResource(R.string.appearance_haptic_crisp)
+                            }
+                        SliderSettingItem(
+                            icon = Icons.Rounded.Vibration,
+                            title = stringResource(R.string.appearance_haptics_title),
+                            subtitle = stringResource(R.string.appearance_haptics_desc),
+                            valueLabel = hapticLabel,
+                            value = hapticIdx.toFloat(),
+                            valueRange = 0f..strengths.lastIndex.toFloat(),
+                            steps = strengths.size - 2,
+                            onValueChange = {
+                                strengths.getOrNull(it.roundToInt())?.let(viewModel::setHapticStrength)
+                            },
+                            shape = itemShapeFor(3, 4),
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SliderSettingItem(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    valueLabel: String,
+    value: Float,
+    valueRange: ClosedFloatingPointRange<Float>,
+    onValueChange: (Float) -> Unit,
+    shape: Shape,
+    steps: Int = 0,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .size(40.dp)
+                            .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(14.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Text(
+                        text = valueLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Slider(
+                value = value,
+                onValueChange = onValueChange,
+                valueRange = valueRange,
+                steps = steps,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

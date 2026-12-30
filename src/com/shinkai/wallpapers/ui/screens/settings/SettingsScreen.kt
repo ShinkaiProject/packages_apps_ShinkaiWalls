@@ -57,6 +57,7 @@ import com.shinkai.wallpapers.R
 import com.shinkai.wallpapers.ui.screens.settings.components.SettingsGroupItem
 import com.shinkai.wallpapers.ui.screens.settings.components.SettingsSubsection
 import com.shinkai.wallpapers.ui.screens.settings.components.itemShapeFor
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 import com.shinkai.wallpapers.util.LocaleHelper
 
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -193,9 +194,7 @@ private fun SettingsMainMenu(
             Column {
                 Text(
                     text = stringResource(R.string.settings_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
+                    style = ExpTitleTypography.titleLarge.copy(fontSize = 27.sp),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(

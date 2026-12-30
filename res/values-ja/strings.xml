@@ -37,8 +37,23 @@
     <string name="lang_name_ja">日本語</string>
     <string name="lang_sub_ja">Japanese</string>
     <string name="appearance_title">外観</string>
-    <string name="appearance_subtitle">テーマモード、アクセントカラー、AMOLEDスタイル</string>
+    <string name="appearance_subtitle">テーマモード、モーション、グラス効果</string>
     <string name="appearance_global_theme">全体テーマ</string>
+    <string name="appearance_follow_system_desc">Androidのシステム外観に自動で合わせる</string>
+    <string name="appearance_light_desc">ダイナミックアクセントの明るいサーフェス</string>
+    <string name="appearance_dark_desc">暗い場所でも目に優しいダークサーフェス</string>
+    <string name="appearance_expressive_feel">モーション・グラス・質感</string>
+    <string name="appearance_blur_title">フロストブラー</string>
+    <string name="appearance_blur_desc">ナビバー、下部スクリム、モーダル背景のぼかし</string>
+    <string name="appearance_motion_title">モーション速度</string>
+    <string name="appearance_motion_desc">カード表示と画面遷移のアニメーション速度</string>
+    <string name="appearance_corners_title">カードの角丸</string>
+    <string name="appearance_corners_desc">壁紙グリッドカードの角の丸み</string>
+    <string name="appearance_haptics_title">触覚フィードバック</string>
+    <string name="appearance_haptics_desc">ナビバー操作時の触覚クリック</string>
+    <string name="appearance_off">オフ</string>
+    <string name="appearance_haptic_soft">ソフト</string>
+    <string name="appearance_haptic_crisp">クリスプ</string>
 
     <!-- Header -->
     <string name="home_subtitle">厳選された壁紙とコレクション</string>

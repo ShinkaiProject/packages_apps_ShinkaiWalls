@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.shinkai.wallpapers.R
 import com.shinkai.wallpapers.ui.components.ExpressiveSelectableCard
 import com.shinkai.wallpapers.ui.screens.settings.components.animatedItemShapeFor
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 import com.shinkai.wallpapers.util.LocaleHelper
 
 @Composable
@@ -113,9 +114,7 @@ fun LanguageScreen(
                 Column {
                     Text(
                         text = stringResource(R.string.language_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
+                        style = ExpTitleTypography.titleLarge.copy(fontSize = 27.sp),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
@@ -131,8 +130,8 @@ fun LanguageScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().weight(1f),
             shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shadowElevation = 8.dp,
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -145,7 +144,11 @@ fun LanguageScreen(
                     ),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                itemsIndexed(supportedLanguages, key = { _, lang -> lang.tag }) { index, lang ->
+                itemsIndexed(
+                    items = supportedLanguages,
+                    key = { _, lang -> lang.tag },
+                    contentType = { _, _ -> "language_item" },
+                ) { index, lang ->
                     val isSelected = currentLangTag == lang.tag
                     val shape = animatedItemShapeFor(index, supportedLanguages.size, isSelected = isSelected)
 

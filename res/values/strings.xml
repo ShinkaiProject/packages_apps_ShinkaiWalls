@@ -36,8 +36,23 @@
     <string name="lang_name_ja">日本語</string>
     <string name="lang_sub_ja">Japanese</string>
     <string name="appearance_title">Appearance</string>
-    <string name="appearance_subtitle">Theme mode, accent color &amp; AMOLED style</string>
+    <string name="appearance_subtitle">Theme mode, motion &amp; glass feel</string>
     <string name="appearance_global_theme">Global Theme</string>
+    <string name="appearance_follow_system_desc">Automatically match Android system appearance</string>
+    <string name="appearance_light_desc">Bright surfaces with dynamic accents</string>
+    <string name="appearance_dark_desc">Deep dark surfaces gentle on eyes in low light</string>
+    <string name="appearance_expressive_feel">Motion, Glass &amp; Feel</string>
+    <string name="appearance_blur_title">Frosted Blur</string>
+    <string name="appearance_blur_desc">Navbar glass, bottom scrim &amp; modal backdrop blur</string>
+    <string name="appearance_motion_title">Motion Speed</string>
+    <string name="appearance_motion_desc">Card reveal and transition animation pacing</string>
+    <string name="appearance_corners_title">Card Corners</string>
+    <string name="appearance_corners_desc">Corner roundness for wallpaper grid cards</string>
+    <string name="appearance_haptics_title">Haptic Feedback</string>
+    <string name="appearance_haptics_desc">Tactile ticks when sweeping navbar tabs</string>
+    <string name="appearance_off">Off</string>
+    <string name="appearance_haptic_soft">Soft</string>
+    <string name="appearance_haptic_crisp">Crisp</string>
 
     <!-- Header & Home -->
     <string name="home_subtitle">Curated wallpapers &amp; collections</string>
