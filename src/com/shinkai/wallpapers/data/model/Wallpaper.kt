@@ -14,6 +14,6 @@ data class Wallpaper(
   val folder: String? = ASSET_FOLDER.find(assetPath)?.groupValues?.get(1)
 
   private companion object {
-    val ASSET_FOLDER = Regex("""/images/([^/?#]+)/""")
+    val ASSET_FOLDER = Regex("""/(?:images|thumbnails)/([^/?#]+)/""")
   }
 }

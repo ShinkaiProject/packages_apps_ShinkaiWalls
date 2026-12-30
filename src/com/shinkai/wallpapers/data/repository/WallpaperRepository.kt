@@ -1,6 +1,6 @@
 package com.shinkai.wallpapers.data.repository
 
-import com.shinkai.wallpapers.NativeLib
+import com.shinkai.wallpapers.ShinkaiHttpClient
 import com.shinkai.wallpapers.data.model.Wallpaper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -10,7 +10,8 @@ import org.json.JSONArray
 
 object WallpaperRepository {
 
-  private const val JSON_URL =  "https://raw.githubusercontent.com/ShinkaiProject/shinkai-walls-assets/heptakaideka/wallpapers.json"
+  private const val JSON_URL =
+      "https://raw.githubusercontent.com/ShinkaiProject/shinkai-walls-assets/heptakaideka/wallpapers.json"
 
   private val mutex = Mutex()
 
@@ -21,7 +22,7 @@ object WallpaperRepository {
       return@withLock cache
     }
     try {
-      val wallpapers = withContext(Dispatchers.IO) { fetch() }
+      val wallpapers = withContext(Dispatchers.IO) { fetch(forceRefresh) }
       if (wallpapers.isNotEmpty()) {
         cache = wallpapers
       }
@@ -35,8 +36,8 @@ object WallpaperRepository {
     }
   }
 
-  private fun fetch(): List<Wallpaper> {
-    val rawJson = NativeLib.fetchWallpapers(JSON_URL)
+  private fun fetch(forceRefresh: Boolean): List<Wallpaper> {
+    val rawJson = ShinkaiHttpClient.getString(JSON_URL, forceNetwork = forceRefresh)
     val array = JSONArray(rawJson)
     return (0 until array.length()).map { index ->
       val item = array.getJSONObject(index)
