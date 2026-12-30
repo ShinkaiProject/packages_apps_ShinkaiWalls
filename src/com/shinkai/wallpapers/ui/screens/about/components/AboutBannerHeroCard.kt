@@ -1,145 +1,111 @@
 package com.shinkai.wallpapers.ui.screens.about.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shinkai.wallpapers.R
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * PixelOS / Shinkai Settings-style hero banner card with diagonal soft-light Monet gradient,
+ * centered Shinkai logo vector, and "Shinkai Project" title.
+ */
 @Composable
 fun AboutBannerHeroCard(
     modifier: Modifier = Modifier,
-    badges: List<String> = listOf("Free", "Open Source", "Material 3 Expressive", "Jetpack Compose"),
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors =
-            CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column {
-            // Shinkai Banner with Centered Title & Corner Versioning Pill in Monet Color
-            Box(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .height(160.dp),
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_banner),
-                    contentDescription = stringResource(R.string.cd_banner),
-                    contentScale = ContentScale.Crop,
-                    modifier =
-                        Modifier.fillMaxSize()
-                            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
-                )
+    val primary = MaterialTheme.colorScheme.primary
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
+    val surfaceDeep = Color(0xFF0F1410)
 
-                // Scrim overlay
-                Box(
-                    modifier =
-                        Modifier.fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.28f)),
-                )
-
-                // Shinkai Walls Centered
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 26.sp,
-                    color = Color.White,
-                    letterSpacing = 0.5.sp,
-                    modifier = Modifier.align(Alignment.Center),
-                )
-
-                // Versioning in the corner with small font & Monet Dynamic color
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    tonalElevation = 2.dp,
-                    shadowElevation = 2.dp,
-                    modifier =
-                        Modifier.align(Alignment.BottomEnd)
-                            .padding(12.dp),
-                ) {
-                    Text(
-                        text = "v1.0",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-                    )
-                }
-            }
-
-            // Project description & tech stack badges
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = stringResource(R.string.about_app_description),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    badges.forEach { badge ->
-                        TechStackBadge(text = badge)
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(206.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .drawWithCache {
+                    val baseBrush =
+                        Brush.linearGradient(
+                            colorStops =
+                                arrayOf(
+                                    0.0f to surfaceDeep,
+                                    0.42f to Color(0xFF1E2620),
+                                    0.74f to primary.copy(alpha = 0.42f),
+                                    1.0f to primaryContainer.copy(alpha = 0.55f),
+                                ),
+                            start = Offset(0f, 0f),
+                            end = Offset(size.width, size.height),
+                        )
+                    val beamBrush =
+                        Brush.linearGradient(
+                            colorStops =
+                                arrayOf(
+                                    0.0f to Color.Transparent,
+                                    0.38f to Color.White.copy(alpha = 0.14f),
+                                    0.54f to Color.White.copy(alpha = 0.32f),
+                                    0.72f to Color.White.copy(alpha = 0.10f),
+                                    1.0f to Color.Transparent,
+                                ),
+                            start = Offset(size.width * 0.12f, size.height * 0.95f),
+                            end = Offset(size.width * 0.92f, size.height * 0.05f),
+                        )
+                    val softGlow =
+                        Brush.radialGradient(
+                            colors =
+                                listOf(
+                                    Color.White.copy(alpha = 0.22f),
+                                    Color.Transparent,
+                                ),
+                            center = Offset(size.width * 0.78f, size.height * 0.32f),
+                            radius = size.width * 0.65f,
+                        )
+                    onDrawBehind {
+                        drawRect(brush = baseBrush)
+                        drawRect(brush = beamBrush)
+                        drawRect(brush = softGlow)
                     }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun TechStackBadge(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
+                },
+        contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-        )
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_shinkai_logo),
+                contentDescription = "Shinkai Project",
+                tint = Color.White,
+                modifier = Modifier.size(width = 44.dp, height = 64.dp),
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "Shinkai Project",
+                style = ExpTitleTypography.titleLarge.copy(fontSize = 28.sp),
+                color = Color.White,
+            )
+        }
     }
 }
