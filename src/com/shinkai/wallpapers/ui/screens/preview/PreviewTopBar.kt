@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shinkai.wallpapers.R
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
 @Composable
 fun PreviewTopBar(
@@ -58,9 +59,7 @@ fun PreviewTopBar(
     Column {
       Text(
           text = title,
-          style = MaterialTheme.typography.titleLarge,
-          fontWeight = FontWeight.Bold,
-          fontSize = 20.sp,
+          style = ExpTitleTypography.titleMedium.copy(fontSize = 22.sp),
           color = MaterialTheme.colorScheme.onSurface,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,

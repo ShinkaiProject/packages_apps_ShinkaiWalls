@@ -12,8 +12,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -22,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.shinkai.wallpapers.R
 import com.shinkai.wallpapers.ui.components.AuriyaDragHandle
 import com.shinkai.wallpapers.ui.components.BottomSheetHeader
+import com.shinkai.wallpapers.ui.components.FrostedModalBottomSheet
 import com.shinkai.wallpapers.ui.components.RichSelectionCard
 
 
@@ -34,10 +33,9 @@ fun ApplyWallpaperBottomSheet(
     sheetState: SheetState,
     modifier: Modifier = Modifier,
 ) {
-    ModalBottomSheet(
+    FrostedModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         dragHandle = { AuriyaDragHandle() },
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         modifier = modifier,
@@ -47,7 +45,7 @@ fun ApplyWallpaperBottomSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(top = 4.dp, bottom = 48.dp),
         ) {
-            item {
+            item(key = "header", contentType = "header") {
                 BottomSheetHeader(
                     title = stringResource(R.string.preview_apply_question),
                     subtitle = stringResource(R.string.preview_apply_subtitle),
@@ -55,7 +53,7 @@ fun ApplyWallpaperBottomSheet(
             }
 
             // 1. Both Displays (Recommended)
-            item {
+            item(key = "both", contentType = "option") {
                 val flag = WallpaperManager.FLAG_LOCK or WallpaperManager.FLAG_SYSTEM
                 RichSelectionCard(
                     title = stringResource(R.string.preview_both_screens),
@@ -69,7 +67,7 @@ fun ApplyWallpaperBottomSheet(
             }
 
             // 2. Lock Screen
-            item {
+            item(key = "lock", contentType = "option") {
                 val flag = WallpaperManager.FLAG_LOCK
                 RichSelectionCard(
                     title = stringResource(R.string.preview_lock_screen),
@@ -82,7 +80,7 @@ fun ApplyWallpaperBottomSheet(
             }
 
             // 3. Home Screen
-            item {
+            item(key = "home", contentType = "option") {
                 val flag = WallpaperManager.FLAG_SYSTEM
                 RichSelectionCard(
                     title = stringResource(R.string.preview_home_screen),

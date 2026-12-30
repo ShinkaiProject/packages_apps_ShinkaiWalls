@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,11 +22,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import com.shinkai.wallpapers.R
+import coil.imageLoader
+import com.shinkai.wallpapers.ShinkaiHttpClient
 import com.shinkai.wallpapers.data.model.Wallpaper
+import com.shinkai.wallpapers.ui.screens.home.components.StackedCardSheet
 import java.io.File
-import java.io.FileOutputStream
-import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,9 +63,8 @@ fun PreviewScreen(
       modifier =
           modifier
               .fillMaxSize()
-              .background(MaterialTheme.colorScheme.surfaceContainer)
-              .statusBarsPadding()
-              .navigationBarsPadding(),
+              .background(MaterialTheme.colorScheme.surfaceContainerLow)
+              .statusBarsPadding(),
       horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     // 1. Top Bar
@@ -73,18 +73,27 @@ fun PreviewScreen(
         onBack = onBack,
     )
 
-    // 2. Floating Phone Canvas (Center)
-    WallpaperPreviewCanvas(
-        wallpaper = wallpaper,
-        isApplying = isApplying,
-        modifier = Modifier.weight(1f),
-    )
+    // 2. Foreground Stacked Card Sheet (matching Home / Walls / About / Settings)
+    StackedCardSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.fillMaxWidth().weight(1f),
+    ) {
+      Column(
+          modifier = Modifier.fillMaxSize().navigationBarsPadding(),
+          horizontalAlignment = Alignment.CenterHorizontally,
+      ) {
+        WallpaperPreviewCanvas(
+            wallpaper = wallpaper,
+            isApplying = isApplying,
+            modifier = Modifier.weight(1f),
+        )
 
-    // 3. Bottom Apply Bar
-    PreviewApplyBar(
-        isApplying = isApplying,
-        onApplyClick = { showApplySheet = true },
-    )
+        PreviewApplyBar(
+            isApplying = isApplying,
+            onApplyClick = { showApplySheet = true },
+        )
+      }
+    }
   }
 
   // 4. Auriya-Style Apply BottomSheet
@@ -119,20 +128,37 @@ private suspend fun applyWallpaperToDevice(
 ): Boolean =
     withContext(Dispatchers.IO) {
       try {
+        val wm = WallpaperManager.getInstance(context)
+        val primaryUrl = wallpaper.fullUrl.ifEmpty { wallpaper.assetPath }
+        val diskCache = context.imageLoader.diskCache
+
+        // Fast path: stream full-res directly from Coil's disk cache if already downloaded
+        val snapshot = if (primaryUrl.isNotBlank()) diskCache?.openSnapshot(primaryUrl) else null
+        if (snapshot != null) {
+          snapshot.use { snap ->
+            snap.data.toFile().inputStream().use { stream ->
+              wm.setStream(stream, null, true, flag)
+            }
+          }
+          return@withContext true
+        }
+
+        // Download full real-resolution image only when Apply is triggered
         val safeFileName = "${wallpaper.name.replace(Regex("[^A-Za-z0-9]"), "_")}.jpg"
-        val wallsDir = File(context.filesDir, "saved_wallpapers").apply { mkdirs() }
+        val wallsDir = File(context.cacheDir, "applied_wallpapers").apply { mkdirs() }
         val localFile = File(wallsDir, safeFileName)
 
         if (!localFile.exists()) {
-          val primaryUrl = wallpaper.fullUrl.ifEmpty { wallpaper.assetPath }
-          val downloaded = tryDownloadToFile(primaryUrl, localFile) ||
-              (wallpaper.assetPath.isNotEmpty() && wallpaper.assetPath != primaryUrl && tryDownloadToFile(wallpaper.assetPath, localFile))
+          val downloaded =
+              ShinkaiHttpClient.downloadToFile(primaryUrl, localFile) ||
+                  (wallpaper.assetPath.isNotEmpty() &&
+                      wallpaper.assetPath != primaryUrl &&
+                      ShinkaiHttpClient.downloadToFile(wallpaper.assetPath, localFile))
           if (!downloaded) {
             return@withContext false
           }
         }
 
-        val wm = WallpaperManager.getInstance(context)
         localFile.inputStream().use { stream ->
           wm.setStream(stream, null, true, flag)
         }
@@ -142,22 +168,4 @@ private suspend fun applyWallpaperToDevice(
         false
       }
     }
-
-private fun tryDownloadToFile(url: String, dest: File): Boolean {
-  if (url.isBlank()) return false
-  return try {
-    val conn =
-        URL(url).openConnection().apply {
-          connectTimeout = 10_000
-          readTimeout = 10_000
-        }
-    conn.getInputStream().use { input ->
-      FileOutputStream(dest).use { output -> input.copyTo(output) }
-    }
-    dest.exists() && dest.length() > 0
-  } catch (_: Exception) {
-    if (dest.exists()) dest.delete()
-    false
-  }
-}
 
