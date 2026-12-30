@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
 @Composable
 fun AuriyaDragHandle(modifier: Modifier = Modifier) {
@@ -55,9 +56,7 @@ fun BottomSheetHeader(
         Text(
             text = title,
             style =
-                MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp,
+                ExpTitleTypography.titleMedium.copy(
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
                 ),

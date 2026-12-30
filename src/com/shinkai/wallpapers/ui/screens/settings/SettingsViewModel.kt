@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import com.shinkai.wallpapers.data.theme.DarkThemeMode
+import com.shinkai.wallpapers.data.theme.HapticStrength
+import com.shinkai.wallpapers.data.theme.MotionSpeed
 import com.shinkai.wallpapers.data.theme.ThemePrefs
 import com.shinkai.wallpapers.data.theme.ThemeRepository
 import com.shinkai.wallpapers.util.LocaleHelper
@@ -27,8 +29,20 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         themeRepository.setSeedColor(seed)
     }
 
-    fun setAmoled(enabled: Boolean) {
-        themeRepository.setAmoled(enabled)
+    fun setBlurRadiusDp(radiusDp: Int) {
+        themeRepository.setBlurRadiusDp(radiusDp)
+    }
+
+    fun setMotionSpeed(speed: MotionSpeed) {
+        themeRepository.setMotionSpeed(speed)
+    }
+
+    fun setCardCornerDp(cornerDp: Int) {
+        themeRepository.setCardCornerDp(cornerDp)
+    }
+
+    fun setHapticStrength(strength: HapticStrength) {
+        themeRepository.setHapticStrength(strength)
     }
 
     fun setLanguage(context: Context, tag: String) {

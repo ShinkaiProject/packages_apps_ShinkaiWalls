@@ -1,7 +1,7 @@
 package com.shinkai.wallpapers.ui.screens.about.components
 
+import android.content.Context
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -37,11 +38,13 @@ fun ContributorCard(
     contributor: GitHubContributor,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(24.dp),
+    context: Context? = null,
 ) {
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
+        shape = shape,
         colors =
             CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -51,13 +54,13 @@ fun ContributorCard(
         Row(
             modifier =
                 Modifier.fillMaxWidth()
-                    .padding(start = 12.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
+                    .padding(start = 14.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Box(
                 modifier =
-                    Modifier.size(48.dp)
+                    Modifier.size(46.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center,
@@ -68,8 +71,7 @@ fun ContributorCard(
                         contentDescription = contributor.login,
                         modifier = Modifier.fillMaxSize().clip(CircleShape),
                         contentScale = ContentScale.Crop,
-                        targetMaxDim = 256,
-                        indicatorSize = 20.dp,
+                        context = context,
                     )
                 } else {
                     Text(

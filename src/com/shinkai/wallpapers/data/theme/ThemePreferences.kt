@@ -11,6 +11,23 @@ enum class DarkThemeMode {
     DARK,
 }
 
+enum class MotionSpeed(
+    val speedMultiplier: Float,
+    val label: String,
+) {
+    OFF(0f, "Off"),
+    RELAXED(0.75f, "0.75x"),
+    SMOOTH(1f, "1.0x"),
+    SNAPPY(1.5f, "1.5x"),
+    TURBO(2f, "2.0x"),
+}
+
+enum class HapticStrength {
+    OFF,
+    SOFT,
+    CRISP,
+}
+
 data class PaletteItem(
     val id: String,
     val name: String,
@@ -92,7 +109,10 @@ data class ThemePrefs(
     val darkThemeMode: DarkThemeMode = DarkThemeMode.FOLLOW_SYSTEM,
     val useDynamicColor: Boolean = true,
     val seedColor: Int = 0xFF2E7D32.toInt(),
-    val isAmoled: Boolean = false,
+    val blurRadiusDp: Int = 18,
+    val motionSpeed: MotionSpeed = MotionSpeed.SMOOTH,
+    val cardCornerDp: Int = 24,
+    val hapticStrength: HapticStrength = HapticStrength.CRISP,
 )
 
 class ThemeRepository(private val context: Context) {
@@ -101,7 +121,10 @@ class ThemeRepository(private val context: Context) {
         private const val KEY_DARK_MODE = "dark_theme_mode"
         private const val KEY_DYNAMIC = "use_dynamic"
         private const val KEY_SEED = "seed_color"
-        private const val KEY_AMOLED = "is_amoled"
+        private const val KEY_BLUR_RADIUS = "blur_radius_dp"
+        private const val KEY_MOTION_SPEED = "motion_speed"
+        private const val KEY_CARD_CORNER = "card_corner_dp"
+        private const val KEY_HAPTIC_STRENGTH = "haptic_strength"
 
         @Volatile
         private var instance: ThemeRepository? = null
@@ -125,7 +148,20 @@ class ThemeRepository(private val context: Context) {
                     }.getOrDefault(DarkThemeMode.FOLLOW_SYSTEM),
                 useDynamicColor = prefs.getBoolean(KEY_DYNAMIC, true),
                 seedColor = prefs.getInt(KEY_SEED, 0xFF2E7D32.toInt()),
-                isAmoled = prefs.getBoolean(KEY_AMOLED, false),
+                blurRadiusDp = prefs.getInt(KEY_BLUR_RADIUS, 18).coerceIn(0, 28),
+                motionSpeed =
+                    runCatching {
+                        MotionSpeed.valueOf(
+                            prefs.getString(KEY_MOTION_SPEED, MotionSpeed.SMOOTH.name)!!
+                        )
+                    }.getOrDefault(MotionSpeed.SMOOTH),
+                cardCornerDp = prefs.getInt(KEY_CARD_CORNER, 24).coerceIn(14, 32),
+                hapticStrength =
+                    runCatching {
+                        HapticStrength.valueOf(
+                            prefs.getString(KEY_HAPTIC_STRENGTH, HapticStrength.CRISP.name)!!
+                        )
+                    }.getOrDefault(HapticStrength.CRISP),
             )
         )
     val themePrefs: StateFlow<ThemePrefs> = _themePrefs
@@ -145,8 +181,25 @@ class ThemeRepository(private val context: Context) {
         _themePrefs.value = _themePrefs.value.copy(seedColor = seed, useDynamicColor = false)
     }
 
-    fun setAmoled(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_AMOLED, enabled).apply()
-        _themePrefs.value = _themePrefs.value.copy(isAmoled = enabled)
+    fun setBlurRadiusDp(radiusDp: Int) {
+        val clamped = radiusDp.coerceIn(0, 28)
+        prefs.edit().putInt(KEY_BLUR_RADIUS, clamped).apply()
+        _themePrefs.value = _themePrefs.value.copy(blurRadiusDp = clamped)
+    }
+
+    fun setMotionSpeed(speed: MotionSpeed) {
+        prefs.edit().putString(KEY_MOTION_SPEED, speed.name).apply()
+        _themePrefs.value = _themePrefs.value.copy(motionSpeed = speed)
+    }
+
+    fun setCardCornerDp(cornerDp: Int) {
+        val clamped = cornerDp.coerceIn(14, 32)
+        prefs.edit().putInt(KEY_CARD_CORNER, clamped).apply()
+        _themePrefs.value = _themePrefs.value.copy(cardCornerDp = clamped)
+    }
+
+    fun setHapticStrength(strength: HapticStrength) {
+        prefs.edit().putString(KEY_HAPTIC_STRENGTH, strength.name).apply()
+        _themePrefs.value = _themePrefs.value.copy(hapticStrength = strength)
     }
 }

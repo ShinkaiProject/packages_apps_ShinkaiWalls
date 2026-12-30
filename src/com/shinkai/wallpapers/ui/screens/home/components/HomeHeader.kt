@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.shinkai.wallpapers.R
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
 /**
  * Top app brand header displaying app title, subtitle, and settings button.
@@ -46,9 +47,7 @@ fun HomeHeader(
         Column {
             Text(
                 text = stringResource(R.string.home_brand),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
+                style = ExpTitleTypography.displayMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.height(2.dp))

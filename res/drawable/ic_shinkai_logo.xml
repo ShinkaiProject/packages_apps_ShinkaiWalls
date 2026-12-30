@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 Shinkai Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="36dp"
+    android:viewportWidth="136"
+    android:viewportHeight="205">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M134,28 L104,58 C94,51 77,51 69,62 C62,73 54,98 49,120 C48,125 44,127 38,125 C14,117 0,96 0,70 C0,31 31,0 70,0 C96,0 118,11 134,28 Z
+                          M2,177 L32,147 C42,154 59,154 67,143 C74,132 82,107 87,85 C88,80 92,78 98,80 C122,88 136,109 136,135 C136,174 105,205 66,205 C40,205 18,194 2,177 Z"/>
+</vector>

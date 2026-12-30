@@ -36,8 +36,23 @@
     <string name="lang_name_ja">日本語</string>
     <string name="lang_sub_ja">Japanese</string>
     <string name="appearance_title">Tampilan</string>
-    <string name="appearance_subtitle">Mode tema, warna aksen &amp; gaya AMOLED</string>
+    <string name="appearance_subtitle">Mode tema, animasi &amp; efek kaca</string>
     <string name="appearance_global_theme">Tema Global</string>
+    <string name="appearance_follow_system_desc">Ikuti tampilan sistem Android secara otomatis</string>
+    <string name="appearance_light_desc">Permukaan terang dengan aksen dinamis</string>
+    <string name="appearance_dark_desc">Permukaan gelap yang nyaman di cahaya redup</string>
+    <string name="appearance_expressive_feel">Gerakan, Kaca &amp; Rasa</string>
+    <string name="appearance_blur_title">Blur Frosted</string>
+    <string name="appearance_blur_desc">Kaca navbar, scrim bawah &amp; blur latar modal</string>
+    <string name="appearance_motion_title">Kecepatan Animasi</string>
+    <string name="appearance_motion_desc">Tempo animasi kartu dan transisi layar</string>
+    <string name="appearance_corners_title">Sudut Kartu</string>
+    <string name="appearance_corners_desc">Tingkat kelengkungan sudut kartu wallpaper</string>
+    <string name="appearance_haptics_title">Umpan Balik Haptik</string>
+    <string name="appearance_haptics_desc">Getaran halus saat menggeser tab navbar</string>
+    <string name="appearance_off">Mati</string>
+    <string name="appearance_haptic_soft">Halus</string>
+    <string name="appearance_haptic_crisp">Tegas</string>
 
     <!-- Header & Sections -->
     <string name="home_subtitle">Koleksi &amp; pilihan wallpaper terbaik</string>

@@ -1,7 +1,6 @@
 package com.shinkai.wallpapers.ui.screens.home
 
 import android.content.Context
-import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.shinkai.wallpapers.data.model.WallCategory
@@ -13,7 +12,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-@Immutable
 sealed interface HomeUiState {
   data object Loading : HomeUiState
 

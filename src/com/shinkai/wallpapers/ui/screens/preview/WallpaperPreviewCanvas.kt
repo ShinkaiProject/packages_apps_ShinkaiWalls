@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,7 +34,7 @@ import com.shinkai.wallpapers.data.model.Wallpaper
 import com.shinkai.wallpapers.ui.components.AsyncImage
 import com.shinkai.wallpapers.ui.components.ShinkaiLoadingIndicator
 
-/** Centered floating phone preview canvas with rounded bezel and state-driven animations. */
+/** Centered floating wallpaper preview canvas with rounded corners and draw-phase animations. */
 @Composable
 fun WallpaperPreviewCanvas(
     wallpaper: Wallpaper,
@@ -44,88 +43,89 @@ fun WallpaperPreviewCanvas(
     cornerRadius: Dp = 32.dp,
     aspectRatio: Float = 9f / 19.5f,
 ) {
-  val scaleAnimate by animateFloatAsState(
-      targetValue = if (isApplying) 0.90f else 1.0f,
-      animationSpec =
-          spring(
-              dampingRatio = Spring.DampingRatioMediumBouncy,
-              stiffness = Spring.StiffnessLow,
-          ),
-      label = "PreviewScale",
-  )
-
-  val alphaAnimate by animateFloatAsState(
-      targetValue = if (isApplying) 0.72f else 1.0f,
-      animationSpec = tween(durationMillis = 350),
-      label = "PreviewAlpha",
-  )
-
-  Box(
-      modifier = modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 12.dp),
-      contentAlignment = Alignment.Center,
-  ) {
-    Box(
-        modifier =
-            Modifier.fillMaxHeight()
-                .aspectRatio(aspectRatio)
-                .graphicsLayer {
-                  scaleX = scaleAnimate
-                  scaleY = scaleAnimate
-                }
-                .shadow(
-                    16.dp,
-                    RoundedCornerShape(cornerRadius),
-                    spotColor = Color.Black.copy(alpha = 0.5f),
-                )
-                .clip(RoundedCornerShape(cornerRadius))
-                .border(
-                    BorderStroke(
-                        1.5.dp,
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                    ),
-                    RoundedCornerShape(cornerRadius),
-                )
-                .background(Color.Black)
-    ) {
-      Box(
-          modifier =
-              Modifier.fillMaxSize().graphicsLayer {
-                alpha = alphaAnimate
-              }
-      ) {
-        AsyncImage(
-            model = wallpaper.fullUrl.ifEmpty { wallpaper.assetPath },
-            fallbackModel = wallpaper.assetPath,
-            contentDescription = wallpaper.name,
-            contentScale = ContentScale.Crop,
-            targetMaxDim = 2560,
-            modifier = Modifier.fillMaxSize(),
-            indicatorSize = 40.dp,
+    val scaleState =
+        animateFloatAsState(
+            targetValue = if (isApplying) 0.90f else 1.0f,
+            animationSpec =
+                spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessLow,
+                ),
+            label = "PreviewScale",
         )
-      }
 
-      AnimatedVisibility(
-          visible = isApplying,
-          enter = fadeIn(animationSpec = tween(250)),
-          exit = fadeOut(animationSpec = tween(200)),
-          modifier = Modifier.align(Alignment.Center),
-      ) {
+    val alphaState =
+        animateFloatAsState(
+            targetValue = if (isApplying) 0.72f else 1.0f,
+            animationSpec = tween(durationMillis = 320),
+            label = "PreviewAlpha",
+        )
+
+    Box(
+        modifier = modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
         Box(
             modifier =
-                Modifier.size(68.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f),
-                        shape = CircleShape,
-                    ),
-            contentAlignment = Alignment.Center,
+                Modifier
+                    .fillMaxHeight()
+                    .aspectRatio(aspectRatio, matchHeightConstraintsFirst = true)
+                    .graphicsLayer {
+                        val s = scaleState.value
+                        scaleX = s
+                        scaleY = s
+                    }
+                    .shadow(
+                        16.dp,
+                        RoundedCornerShape(cornerRadius),
+                        spotColor = Color.Black.copy(alpha = 0.45f),
+                    )
+                    .clip(RoundedCornerShape(cornerRadius))
+                    .border(
+                        BorderStroke(
+                            1.5.dp,
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        ),
+                        RoundedCornerShape(cornerRadius),
+                    )
+                    .background(Color.Black),
         ) {
-          ShinkaiLoadingIndicator(
-              size = 42.dp,
-              contained = false,
-              color = MaterialTheme.colorScheme.primary,
-          )
+            Box(
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = alphaState.value },
+            ) {
+                AsyncImage(
+                    model = wallpaper.assetPath.ifEmpty { wallpaper.fullUrl },
+                    fallbackModel = wallpaper.fullUrl,
+                    contentDescription = wallpaper.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                    indicatorSize = 40.dp,
+                )
+            }
+
+            AnimatedVisibility(
+                visible = isApplying,
+                enter = fadeIn(animationSpec = tween(250)),
+                exit = fadeOut(animationSpec = tween(200)),
+                modifier = Modifier.align(Alignment.Center),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .size(68.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f),
+                                shape = CircleShape,
+                            ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ShinkaiLoadingIndicator(
+                        size = 42.dp,
+                        contained = false,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
         }
-      }
     }
-  }
 }

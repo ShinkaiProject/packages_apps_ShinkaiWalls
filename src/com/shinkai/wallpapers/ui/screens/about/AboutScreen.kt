@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.shinkai.wallpapers.ui.components.ShinkaiLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,8 +34,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shinkai.wallpapers.R
+import com.shinkai.wallpapers.ui.components.ShinkaiLoadingIndicator
 import com.shinkai.wallpapers.ui.screens.about.components.AboutBannerHeroCard
 import com.shinkai.wallpapers.ui.screens.about.components.ContributorCard
+import com.shinkai.wallpapers.ui.screens.settings.components.itemShapeFor
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
 @Composable
 fun AboutScreen(
@@ -79,9 +81,7 @@ fun AboutScreen(
             Column {
                 Text(
                     text = stringResource(R.string.about_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 28.sp,
+                    style = ExpTitleTypography.displayMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -96,8 +96,8 @@ fun AboutScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().weight(1f),
             shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shadowElevation = 8.dp,
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -108,32 +108,25 @@ fun AboutScreen(
                         top = 20.dp,
                         bottom = 120.dp,
                     ),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
-                item {
-                    AboutBannerHeroCard()
+                item(key = "hero", contentType = "hero") {
+                    AboutBannerHeroCard(modifier = Modifier.padding(bottom = 18.dp))
                 }
 
-                item {
-                    Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 4.dp)) {
-                        Text(
-                            text = stringResource(R.string.about_contributors_title),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(R.string.about_contributors_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                item(key = "contributors_header", contentType = "header") {
+                    Text(
+                        text = stringResource(R.string.about_contributors_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, bottom = 10.dp),
+                    )
                 }
 
                 when (val state = uiState) {
                     is AboutUiState.Loading -> {
-                        item {
+                        item(key = "loading", contentType = "loading") {
                             Box(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
                                 contentAlignment = Alignment.Center,
@@ -146,15 +139,18 @@ fun AboutScreen(
                     }
 
                     is AboutUiState.Success -> {
-                        item {
-                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                state.contributors.forEach { contributor ->
-                                    ContributorCard(
-                                        contributor = contributor,
-                                        onClick = { openUrl(contributor.htmlUrl) },
-                                    )
-                                }
-                            }
+                        val total = state.contributors.size
+                        itemsIndexed(
+                            items = state.contributors,
+                            key = { _, c -> c.login },
+                            contentType = { _, _ -> "contributor" },
+                        ) { index, contributor ->
+                            ContributorCard(
+                                contributor = contributor,
+                                shape = itemShapeFor(index, total),
+                                context = context,
+                                onClick = { openUrl(contributor.htmlUrl) },
+                            )
                         }
                     }
                 }
