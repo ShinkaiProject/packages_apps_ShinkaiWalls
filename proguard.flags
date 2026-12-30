@@ -5,15 +5,16 @@
 -repackageclasses ''
 
 -dontwarn org.jetbrains.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-dontwarn okhttp3.internal.platform.**
 
-# Keep manifest-referenced components and JNI bridges from being repackaged
+# Keep manifest-referenced components from being repackaged
+-keep class com.shinkai.wallpapers.ShinkaiApplication
 -keep class com.shinkai.wallpapers.MainActivity
--keepclasseswithmembernames class * {
-    native <methods>;
-}
--keep class com.shinkai.wallpapers.NativeLib {
-    *;
-}
 
 # Preserve data models (serialized/parsed via JSON)
 -keep class com.shinkai.wallpapers.data.model.** {

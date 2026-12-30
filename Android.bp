@@ -6,10 +6,11 @@ android_app {
     platform_apis: true,
     system_ext_specific: true,
     certificate: "platform",
-    use_embedded_native_libs: true,
 
     static_libs: [
+        "androidx.appcompat_appcompat-resources",
         "androidx.core_core-ktx",
+        "androidx.exifinterface_exifinterface",
         "androidx.activity_activity-compose",
         "androidx.compose.animation_animation",
         "androidx.compose.animation_animation-core",
@@ -25,6 +26,8 @@ android_app {
         "androidx.lifecycle_lifecycle-viewmodel-compose",
         "kotlinx-coroutines-core",
         "kotlinx-coroutines-android",
+        "coil-compose",
+        "okhttp",
     ],
 
     kotlincflags: [
@@ -34,10 +37,6 @@ android_app {
         "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
         "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
         "-P plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true",
-    ],
-
-    jni_libs: [
-        "libshinkai",
     ],
 
     optimize: {
