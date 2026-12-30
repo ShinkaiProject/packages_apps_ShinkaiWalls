@@ -1,5 +1,6 @@
 package com.shinkai.wallpapers.ui.theme
 
+import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -9,8 +10,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import com.shinkai.wallpapers.data.theme.DarkThemeMode
 import com.shinkai.wallpapers.data.theme.PALETTE_PRESETS
 import com.shinkai.wallpapers.data.theme.ThemePrefs
@@ -38,29 +42,30 @@ fun ShinkaiTheme(
 
     val colorScheme =
         if (isDark) {
-            val lifted =
-                baseScheme.copy(
-                    surfaceContainerLowest = baseScheme.surfaceContainer,
-                    surfaceContainerLow = baseScheme.surfaceContainerHigh,
-                    surfaceContainer = baseScheme.surfaceContainerHighest,
-                    surfaceContainerHigh = baseScheme.surfaceBright,
-                )
-            if (prefs.isAmoled) {
-                lifted.copy(
-                    background = Color.Black,
-                    surface = Color.Black,
-                    surfaceContainerLowest = Color.Black,
-                    surfaceContainerLow = Color(0xFF0E100F),
-                    surfaceContainer = Color(0xFF161817),
-                )
-            } else {
-                lifted
-            }
+            baseScheme.copy(
+                background = baseScheme.surfaceContainerLow,
+                surface = baseScheme.surfaceContainer,
+                surfaceContainerLowest = baseScheme.surfaceContainerLow,
+                surfaceContainerLow = baseScheme.surfaceContainerLow,
+                surfaceContainer = baseScheme.surfaceContainer,
+                surfaceContainerHigh = baseScheme.surfaceContainerHigh,
+                surfaceContainerHighest = baseScheme.surfaceContainerHighest,
+            )
         } else {
             baseScheme.copy(
                 surfaceContainer = baseScheme.surfaceContainerLowest,
             )
         }
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            val controller = WindowCompat.getInsetsController(window, view)
+            controller.isAppearanceLightStatusBars = !isDark
+            controller.isAppearanceLightNavigationBars = !isDark
+        }
+    }
 
     MaterialTheme(
         colorScheme = colorScheme,

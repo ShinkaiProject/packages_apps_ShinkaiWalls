@@ -2,11 +2,15 @@ package com.shinkai.wallpapers.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextGeometricTransform
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.shinkai.wallpapers.R
 
@@ -63,6 +67,114 @@ val GoogleSansRounded =
     )
 
 val LinotteFontFamily = GoogleSansRounded
+
+@OptIn(ExperimentalTextApi::class)
+val MontserratFamily =
+    FontFamily(
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.Light,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Light.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.Normal,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Normal.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.Medium,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Medium.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.SemiBold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.SemiBold.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.Bold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Bold.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.ExtraBold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.ExtraBold.weight)),
+        ),
+        Font(
+            resId = R.font.montserrat_variable,
+            weight = FontWeight.Black,
+            variationSettings = FontVariation.Settings(FontVariation.weight(FontWeight.Black.weight)),
+        ),
+    )
+
+val EditorialDisplaySerif =
+    FontFamily(
+        Font(
+            resId = R.font.noto_serif_display_semicondensed_bold,
+            weight = FontWeight.Bold,
+        ),
+        Font(
+            resId = R.font.noto_serif_display_semicondensed_black_italic,
+            weight = FontWeight.Black,
+            style = FontStyle.Italic,
+        ),
+    )
+
+val NimbusSansDisplay =
+    FontFamily(
+        Font(
+            resId = R.font.nimbus_sans_bold,
+            weight = FontWeight.Bold,
+        ),
+    )
+
+/**
+ * Auriya-style wide expressive Montserrat display typography for screen headers, hero titles, and sheets.
+ */
+val ExpTitleTypography =
+    Typography(
+        displayLarge =
+            TextStyle(
+                fontFamily = MontserratFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 40.sp,
+                textGeometricTransform = TextGeometricTransform(scaleX = 1.15f),
+                letterSpacing = (-0.025).em,
+                lineHeight = 1.0.em,
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+            ),
+        displayMedium =
+            TextStyle(
+                fontFamily = MontserratFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 34.sp,
+                textGeometricTransform = TextGeometricTransform(scaleX = 1.13f),
+                letterSpacing = (-0.025).em,
+                lineHeight = 1.02.em,
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+            ),
+        titleLarge =
+            TextStyle(
+                fontFamily = MontserratFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 30.sp,
+                textGeometricTransform = TextGeometricTransform(scaleX = 1.12f),
+                letterSpacing = (-0.02).em,
+                lineHeight = 1.04.em,
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+            ),
+        titleMedium =
+            TextStyle(
+                fontFamily = MontserratFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 24.sp,
+                textGeometricTransform = TextGeometricTransform(scaleX = 1.10f),
+                letterSpacing = (-0.02).em,
+                lineHeight = 1.06.em,
+                platformStyle = PlatformTextStyle(includeFontPadding = false),
+            ),
+    )
 
 val ShinkaiTypography =
     Typography(
