@@ -37,6 +37,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.shinkai.wallpapers.R
 import com.shinkai.wallpapers.data.model.WallCategory
 import com.shinkai.wallpapers.ui.components.WallCategoryCard
+import com.shinkai.wallpapers.ui.theme.ExpTitleTypography
 
 // Portrait aspect ratios for taller, authentic Pinterest masonry previews
 private val CategoryMasonryAspectRatios =
@@ -86,9 +87,7 @@ fun WallsScreenContent(
             Column {
                 Text(
                     text = stringResource(R.string.walls_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 28.sp,
+                    style = ExpTitleTypography.displayMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -104,8 +103,8 @@ fun WallsScreenContent(
         Surface(
             modifier = Modifier.fillMaxWidth().weight(1f),
             shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            shadowElevation = 8.dp,
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
         ) {
             when (uiState) {
                 is WallsUiState.Loading -> {
