@@ -1,0 +1,80 @@
+java_import {
+    name: "ShinkaiWalls_okio",
+    jars: ["okio-jvm-3.9.0.jar"],
+    sdk_version: "current",
+}
+
+java_import {
+    name: "ShinkaiWalls_okhttp",
+    jars: ["okhttp-4.12.0.jar"],
+    sdk_version: "current",
+    static_libs: [
+        "ShinkaiWalls_okio",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "ShinkaiWalls_coil-base",
+    aars: ["coil-base-2.7.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "ShinkaiWalls_okhttp",
+        "ShinkaiWalls_okio",
+        "androidx.annotation_annotation",
+        "androidx.appcompat_appcompat-resources",
+        "androidx.collection_collection-ktx",
+        "androidx.core_core-ktx",
+        "androidx.exifinterface_exifinterface",
+        "androidx.lifecycle_lifecycle-runtime",
+        "kotlin-stdlib",
+        "kotlinx-coroutines-android",
+        "kotlinx-coroutines-core",
+    ],
+}
+
+android_library_import {
+    name: "ShinkaiWalls_coil",
+    aars: ["coil-2.7.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "ShinkaiWalls_coil-base",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "ShinkaiWalls_accompanist-drawablepainter",
+    aars: ["accompanist-drawablepainter-0.34.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "ShinkaiWalls_coil-compose-base",
+    aars: ["coil-compose-base-2.7.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "ShinkaiWalls_accompanist-drawablepainter",
+        "ShinkaiWalls_coil-base",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "kotlin-stdlib",
+    ],
+}
+
+android_library_import {
+    name: "ShinkaiWalls_coil-compose",
+    aars: ["coil-compose-2.7.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "ShinkaiWalls_coil",
+        "ShinkaiWalls_coil-compose-base",
+        "kotlin-stdlib",
+    ],
+}

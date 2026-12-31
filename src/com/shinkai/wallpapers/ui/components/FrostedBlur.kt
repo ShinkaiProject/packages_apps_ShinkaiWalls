@@ -112,7 +112,7 @@ fun ProgressiveBottomBackdropScrim(
                 Modifier
                     .matchParentSize()
                     .blur {
-                        blurRadiusSpec =
+                        radius =
                             BlurRadiusSpec.verticalGradient(
                                 startRadius = 0.dp,
                                 endRadius = effectiveBlur,
@@ -183,8 +183,8 @@ fun Modifier.modalBackdropBlur(
         scaleX = s
         scaleY = s
     }.blur {
-        val radius = targetBlur * progressState.value
-        blurRadiusSpec = BlurRadiusSpec.uniform(if (radius > 0.5.dp) radius else 0.dp)
+        val radiusDp = targetBlur * progressState.value
+        radius = BlurRadiusSpec.uniform(if (radiusDp > 0.5.dp) radiusDp else 0.dp)
         edgeTreatment = BlurredEdgeTreatment.Rectangle
     }
 }

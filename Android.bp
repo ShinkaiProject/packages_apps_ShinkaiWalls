@@ -26,8 +26,8 @@ android_app {
         "androidx.lifecycle_lifecycle-viewmodel-compose",
         "kotlinx-coroutines-core",
         "kotlinx-coroutines-android",
-        "coil-compose",
-        "okhttp",
+        "ShinkaiWalls_coil-compose",
+        "ShinkaiWalls_okhttp",
     ],
 
     kotlincflags: [
